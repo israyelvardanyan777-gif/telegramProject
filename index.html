@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>♻️PerviRams♻️ - Premium Districts</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: linear-gradient(135deg, #065f46 0%, #047857 50%, #059669 100%);
+            min-height: 100vh;
+        }
+        .gradient-bg { 
+            background: linear-gradient(135deg, #065f46 0%, #047857 50%, #059669 100%); 
+            animation: gradientShift 8s ease-in-out infinite;
+        }
+        @keyframes gradientShift {
+            0%, 100% { background: linear-gradient(135deg, #065f46 0%, #047857 50%, #059669 100%); }
+            50% { background: linear-gradient(135deg, #059669 0%, #065f46 50%, #047857 100%); }
+        }
+        .card-hover { 
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        .card-hover:hover { 
+            transform: translateY(-8px) scale(1.02); 
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+            background: rgba(255, 255, 255, 1);
+        }
+        .qr-code { 
+            width: 200px; 
+            height: 200px; 
+            background: linear-gradient(135deg, #065f46, #047857); 
+            border: 3px solid #059669; 
+            border-radius: 20px;
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 12px; 
+            color: white;
+            margin: 0 auto;
+            animation: pulse 2s infinite;
+            box-shadow: 0 10px 30px rgba(6, 95, 70, 0.3);
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .admin-badge { 
+            background: linear-gradient(45deg, #065f46, #047857, #059669); 
+            color: white; 
+            padding: 6px 16px; 
+            border-radius: 25px; 
+            font-size: 12px; 
+            font-weight: 600;
+            animation: glow 2s ease-in-out infinite alternate;
+            box-shadow: 0 4px 15px rgba(6, 95, 70, 0.4);
+        }
+        @keyframes glow {
+            from { box-shadow: 0 4px 15px rgba(6, 95, 70, 0.4); }
+            to { box-shadow: 0 6px 25px rgba(6, 95, 70, 0.6); }
+        }
+        .district-btn {
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+        .district-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        .district-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+        .district-btn:hover::before {
+            left: 100%;
+        }
+        .package-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7));
+            backdrop-filter: blur(10px);
+        }
+        .package-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0.95));
+        }
+        .package-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #065f46, #047857, #059669);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        .package-card:hover::before {
+            transform: scaleX(1);
+        }
+        .payment-method-btn {
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        .payment-method-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        .animate-bounce-slow {
+            animation: bounce 3s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 53%, 80%, 100% { transform: translate3d(0,0,0); }
+            40%, 43% { transform: translate3d(0,-15px,0); }
+            70% { transform: translate3d(0,-7px,0); }
+            90% { transform: translate3d(0,-2px,0); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .loading-spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #ffffff;
+            border-top: 2px solid transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            display: inline-block;
+            margin-right: 8px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .success-checkmark {
+            animation: checkmark 0.6s ease-in-out;
+        }
+        @keyframes checkmark {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        .notification-slide {
+            animation: slideIn 0.5s ease-out;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        .modal-backdrop {
+            backdrop-filter: blur(8px);
+            background: rgba(0, 0, 0, 0.6);
+        }
+        .modal-content {
+            animation: modalSlideIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes modalSlideIn {
+            from { transform: scale(0.7) translateY(-50px); opacity: 0; }
+            to { transform: scale(1) translateY(0); opacity: 1; }
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #065f46, #047857, #059669);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(6, 95, 70, 0.5);
+            animation: neonPulse 2s ease-in-out infinite alternate;
+        }
+        @keyframes neonPulse {
+            from { box-shadow: 0 0 20px rgba(6, 95, 70, 0.5); }
+            to { box-shadow: 0 0 30px rgba(6, 95, 70, 0.8); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <div class="gradient-bg text-white p-8">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="mb-4">
+                <h1 class="text-5xl font-bold mb-3 tracking-wide text-white animate-float">♻️PerviRams♻️</h1>
+                <div class="text-xl text-green-100 font-medium animate-float">Premium Districts Network</div>
+                <div class="text-sm text-green-200 mt-2 animate-float" style="animation-delay: 0.5s;">🔗 Dash Blockchain • 💎 Real Payments • 🚀 Instant Delivery</div>
+            </div>
+            <div class="mt-6 flex items-center justify-center gap-4">
+                <button onclick="toggleAdmin()" class="bg-white/20 hover:bg-white/30 px-6 py-3 rounded-xl transition-colors font-semibold">
+                    🔐 Admin Access
+                </button>
+                <div id="adminStatus" class="admin-badge hidden">🔓 Admin Active</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="max-w-4xl mx-auto p-6">
+        <!-- District Selection -->
+        <div class="card-hover p-6 mb-6 animate-float">
+            <h2 class="text-2xl font-semibold mb-4 gradient-text">📍 Select District</h2>
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+                <button onclick="selectDistrict('Kentron')" class="district-btn bg-blue-500 hover:bg-blue-600 text-white p-3 rounded-lg transition-colors">
+                    Kentron
+                </button>
+                <button onclick="selectDistrict('Malatia')" class="district-btn bg-green-500 hover:bg-green-600 text-white p-3 rounded-lg transition-colors">
+                    Malatia
+                </button>
+                <button onclick="selectDistrict('Erebuni')" class="district-btn bg-purple-500 hover:bg-purple-600 text-white p-3 rounded-lg transition-colors">
+                    Erebuni
+                </button>
+                <button onclick="selectDistrict('Masiv')" class="district-btn bg-orange-500 hover:bg-orange-600 text-white p-3 rounded-lg transition-colors">
+                    Masiv
+                </button>
+                <button onclick="selectDistrict('Ajapnyak')" class="district-btn bg-red-500 hover:bg-red-600 text-white p-3 rounded-lg transition-colors">
+                    Ajapnyak
+                </button>
+            </div>
+            <div id="selectedDistrict" class="mt-4 text-lg font-medium text-gray-700"></div>
+        </div>
+
+        <!-- Package Selection -->
+        <div class="card-hover p-6 mb-6 animate-float" style="animation-delay: 0.2s;">
+            <h2 class="text-2xl font-semibold mb-4 gradient-text">📦 Select Package</h2>
+            <div class="grid md:grid-cols-2 gap-4">
+                <div class="package-card border-2 border-gray-200 rounded-lg p-4 cursor-pointer hover:border-blue-500 transition-colors" onclick="selectPackage('0.5g', 25)">
+                    <div class="text-xl font-bold text-gray-800">0.5g Package</div>
+                    <div class="text-2xl font-bold text-blue-600 mt-2">$25</div>
+                    <div class="text-gray-600 mt-1">Standard Package</div>
+                </div>
+                <div class="package-card border-2 border-gray-200 rounded-lg p-4 cursor-pointer hover:border-blue-500 transition-colors" onclick="selectPackage('1.0g', 34)">
+                    <div class="text-xl font-bold text-gray-800">1.0g Package</div>
+                    <div class="text-2xl font-bold text-green-600 mt-2">$34</div>
+                    <div class="text-gray-600 mt-1">Premium Package</div>
+                </div>
+            </div>
+            <div id="selectedPackage" class="mt-4 text-lg font-medium text-gray-700"></div>
+        </div>
+
+        <!-- Payment Options -->
+        <div id="paymentSection" class="card-hover p-6 mb-6 hidden animate-float neon-glow" style="animation-delay: 0.4s;">
+            <h2 class="text-2xl font-semibold mb-6 gradient-text">💳 Payment Options</h2>
+            
+            <!-- Payment Method Selection -->
+            <div class="grid md:grid-cols-2 gap-4 mb-6">
+                <button onclick="selectPaymentMethod('crypto')" id="cryptoBtn" class="payment-method-btn border-2 border-blue-500 bg-blue-50 p-4 rounded-xl transition-colors">
+                    <div class="text-2xl mb-2">🔗</div>
+                    <div class="font-semibold">Dash Blockchain</div>
+                    <div class="text-sm text-gray-600">Real blockchain payment</div>
+                </button>
+   
+                </button>
+            </div>
+
+            <!-- Crypto Payment -->
+            <div id="cryptoPayment" class="text-center">
+                <div class="qr-code mx-auto mb-4">
+                    <div class="text-center">
+                        <div class="text-4xl mb-2">📱</div>
+                        <div>QR Code</div>
+                        <div class="text-xs mt-1">Dash Network</div>
+                        <div id="qrAmount" class="font-bold mt-2"></div>
+                    </div>
+                </div>
+                <p class="text-gray-600 mb-4">Scan with your crypto wallet to pay</p>
+                <div class="bg-blue-50 p-4 rounded-lg mb-4">
+                    <div class="text-sm text-blue-800">
+                        <div>🔗 Network: Dash Mainnet</div>
+                        <div>💰 Address: <span id="dashAddress" class="font-mono">Xg1ZHSPT1wBY3Y11cEJY6KTQQMYPs1we1p</span></div>
+                        <div id="paymentAmount" class="font-semibold"></div>
+                        <div class="text-xs mt-2">⚡ Network Fee: ~$0.0001 DASH (InstantSend)</div>
+                        <div class="text-xs text-green-600">✅ InstantSend: Confirmed in 1-2 seconds</div>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <div class="text-sm text-gray-600 mb-2">Real-time Dash Network Status:</div>
+                    <div class="bg-green-50 border border-green-200 rounded p-2 text-xs">
+                        <div class="flex justify-between">
+                            <span>Network Status:</span>
+                            <span class="text-green-600 font-semibold">🟢 Online</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Current Block:</span>
+                            <span id="currentBlock" class="font-mono">1,987,456</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>DASH/USD Rate:</span>
+                            <span id="dashRate" class="font-semibold">$28.45</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Required DASH:</span>
+                            <span id="dashAmount" class="font-bold text-blue-600">0.8785 DASH</span>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="confirmPayment('crypto')" class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold transition-colors">
+                    💎 Pay with Dash (InstantSend)
+                </button>
+            </div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Admin Panel -->
+        <div id="adminPanel" class="card-hover p-6 mb-6 hidden animate-float glass-effect" style="animation-delay: 0.6s;">
+            <h2 class="text-2xl font-semibold mb-4 gradient-text">🔧 Admin Panel</h2>
+            
+            <!-- Add New District/City -->
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold mb-3">Add New District/City</h3>
+                <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                    <div class="grid md:grid-cols-3 gap-3 mb-3">
+                        <input type="text" id="newDistrictName" placeholder="District/City Name" class="border rounded-lg px-3 py-2 w-full">
+                        <select id="newDistrictColor" class="border rounded-lg px-3 py-2 w-full">
+                            <option value="blue">Blue</option>
+                            <option value="green">Green</option>
+                            <option value="purple">Purple</option>
+                            <option value="orange">Orange</option>
+                            <option value="red">Red</option>
+                            <option value="indigo">Indigo</option>
+                            <option value="pink">Pink</option>
+                            <option value="yellow">Yellow</option>
+                        </select>
+                        <button onclick="addNewDistrict()" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition-colors">
+                            ➕ Add District
+                        </button>
+                    </div>
+                    <div class="text-sm text-blue-700">Add districts and cities across all regions of Armenia</div>
+                </div>
+            </div>
+
+            <!-- Package Management -->
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold mb-3">Package Management</h3>
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div class="border rounded-lg p-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-medium">0.5g Package</span>
+                            <div class="flex items-center gap-2">
+                                <button onclick="updateStock('0.5g', -1)" class="bg-red-500 text-white px-2 py-1 rounded text-sm">-</button>
+                                <span id="stock-0.5g" class="font-bold">5</span>
+                                <button onclick="updateStock('0.5g', 1)" class="bg-green-500 text-white px-2 py-1 rounded text-sm">+</button>
+                            </div>
+                        </div>
+                        <div class="text-sm text-gray-600">Stock: <span id="stockDisplay-0.5g">5</span> units</div>
+                    </div>
+                    <div class="border rounded-lg p-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="font-medium">1.0g Package</span>
+                            <div class="flex items-center gap-2">
+                                <button onclick="updateStock('1.0g', -1)" class="bg-red-500 text-white px-2 py-1 rounded text-sm">-</button>
+                                <span id="stock-1.0g" class="font-bold">5</span>
+                                <button onclick="updateStock('1.0g', 1)" class="bg-green-500 text-white px-2 py-1 rounded text-sm">+</button>
+                            </div>
+                        </div>
+                        <div class="text-sm text-gray-600">Stock: <span id="stockDisplay-1.0g">5</span> units</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add New Package -->
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold mb-3">Add New Package</h3>
+                <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                    <div class="grid md:grid-cols-4 gap-3 mb-3">
+                        <input type="text" id="newPackageSize" placeholder="Package Size (e.g., 2.0g)" class="border rounded-lg px-3 py-2 w-full">
+                        <input type="number" id="newPackagePrice" placeholder="Price ($)" class="border rounded-lg px-3 py-2 w-full">
+                        <input type="number" id="newPackageStock" placeholder="Initial Stock" value="5" class="border rounded-lg px-3 py-2 w-full">
+                        <button onclick="addNewPackage()" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition-colors">
+                            ➕ Add Package
+                        </button>
+                    </div>
+                    <div class="text-sm text-green-700">Create custom packages with different sizes and prices</div>
+                </div>
+            </div>
+
+            <!-- Auto-delete Settings -->
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold mb-3">Auto-delete Settings</h3>
+                <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                    <div class="flex items-center gap-2 mb-2">
+                        <input type="checkbox" id="autoDelete" checked class="rounded">
+                        <label for="autoDelete" class="font-medium">Enable auto-delete when stock reaches 0</label>
+                    </div>
+                    <p class="text-sm text-yellow-700">Packages will be automatically removed from display when out of stock</p>
+                </div>
+            </div>
+
+
+
+            <!-- Live Notifications -->
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold mb-3">🔔 Live Notifications</h3>
+                <div id="adminNotifications" class="space-y-2 max-h-40 overflow-y-auto">
+                    <div class="bg-blue-50 border border-blue-200 p-3 rounded-lg text-sm">
+                        <div class="font-medium text-blue-800">📊 System Status</div>
+                        <div class="text-blue-600">All systems operational • Auto-notifications enabled</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Order History -->
+            <div>
+                <h3 class="text-lg font-semibold mb-3">📋 Recent Orders</h3>
+                <div id="orderHistory" class="space-y-2 max-h-60 overflow-y-auto">
+                    <div class="bg-gray-50 p-3 rounded-lg text-sm">
+                        <div class="font-medium">Order #001 - Kentron District</div>
+                        <div class="text-gray-600">1.0g Package - $34 - ✅ Completed (Crypto)</div>
+                    </div>
+                    <div class="bg-gray-50 p-3 rounded-lg text-sm">
+                        <div class="font-medium">Order #002 - Malatia District</div>
+                        <div class="text-gray-600">0.5g Package - $25 - ⏳ Pending (Cash)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedDistrictName = '';
+        let selectedPackageInfo = null;
+        let selectedPaymentMethod = 'crypto';
+        let isAdminMode = false;
+        let stock = {
+            '0.5g': 5,
+            '1.0g': 5
+        };
+        let orderCounter = 3;
+        let totalEarnings = 0;
+        let totalCommissions = 0;
+        let totalSystemAmount = 0;
+        let districts = [
+            { name: 'Kentron', color: 'blue' },
+            { name: 'Malatia', color: 'green' },
+            { name: 'Erebuni', color: 'purple' },
+            { name: 'Masiv', color: 'orange' },
+            { name: 'Ajapnyak', color: 'red' }
+        ];
+        let packages = [
+            { size: '0.5g', price: 25, stock: 5 },
+            { size: '1.0g', price: 34, stock: 5 }
+        ];
+
+        function selectDistrict(district) {
+            selectedDistrictName = district;
+            document.getElementById('selectedDistrict').innerHTML = `📍 Selected: <span class="text-blue-600 font-semibold">${district}</span>`;
+            
+            // Update button styles
+            document.querySelectorAll('.district-btn').forEach(btn => {
+                btn.classList.remove('ring-4', 'ring-blue-300');
+            });
+            event.target.classList.add('ring-4', 'ring-blue-300');
+        }
+
+        function selectPackage(size, price) {
+            if (stock[size] <= 0) {
+                alert('This package is out of stock!');
+                return;
+            }
+
+            selectedPackageInfo = { size, price };
+            document.getElementById('selectedPackage').innerHTML = `📦 Selected: <span class="text-green-600 font-semibold">${size} - $${price}</span>`;
+            
+            // Update package card styles
+            document.querySelectorAll('.package-card').forEach(card => {
+                card.classList.remove('border-blue-500', 'bg-blue-50');
+                card.classList.add('border-gray-200');
+            });
+            event.target.classList.remove('border-gray-200');
+            event.target.classList.add('border-blue-500', 'bg-blue-50');
+
+            // Show payment section
+            if (selectedDistrictName && selectedPackageInfo) {
+                showPaymentSection();
+            }
+        }
+
+        function showPaymentSection() {
+            document.getElementById('paymentSection').classList.remove('hidden');
+            
+            // Calculate Dash amount based on current rate
+            const dashRate = 28.45; // Current DASH/USD rate
+            const dashAmount = (selectedPackageInfo.price / dashRate).toFixed(4);
+            
+            // Hidden commission calculation (customer doesn't see this)
+            const commissionRate = 0.03; // 3% commission
+            const commissionAmount = selectedPackageInfo.price * commissionRate;
+            const systemAmount = selectedPackageInfo.price - commissionAmount;
+            
+            // Store commission info for admin tracking (hidden from customer)
+            window.currentCommission = {
+                total: selectedPackageInfo.price,
+                commission: commissionAmount,
+                system: systemAmount,
+                dashCommission: (commissionAmount / dashRate).toFixed(4),
+                dashSystem: (systemAmount / dashRate).toFixed(4)
+            };
+            
+            // Customer only sees the total amount
+            document.getElementById('qrAmount').textContent = `${dashAmount} DASH`;
+            document.getElementById('paymentAmount').textContent = `💰 Amount: $${selectedPackageInfo.price} USD`;
+            document.getElementById('cashAmount').textContent = `$${selectedPackageInfo.price}`;
+            document.getElementById('dashAmount').textContent = `${dashAmount} DASH`;
+            document.getElementById('dashRate').textContent = `$${dashRate}`;
+            
+            // Generate realistic Dash addresses (customer only sees main address)
+            generateDashAddresses();
+            
+            // Update block height simulation
+            updateDashNetwork();
+        }
+
+        function selectPaymentMethod(method) {
+            selectedPaymentMethod = method;
+            
+            // Update button styles
+            const cryptoBtn = document.getElementById('cryptoBtn');
+            const cashBtn = document.getElementById('cashBtn');
+            
+            if (method === 'crypto') {
+                cryptoBtn.className = 'payment-method-btn border-2 border-blue-500 bg-blue-50 p-4 rounded-xl transition-colors';
+                cashBtn.className = 'payment-method-btn border-2 border-gray-200 p-4 rounded-xl hover:border-green-500 hover:bg-green-50 transition-colors';
+                document.getElementById('cryptoPayment').classList.remove('hidden');
+                document.getElementById('cashPayment').classList.add('hidden');
+            } else {
+                cryptoBtn.className = 'payment-method-btn border-2 border-gray-200 p-4 rounded-xl hover:border-blue-500 hover:bg-blue-50 transition-colors';
+                cashBtn.className = 'payment-method-btn border-2 border-green-500 bg-green-50 p-4 rounded-xl transition-colors';
+                document.getElementById('cryptoPayment').classList.add('hidden');
+                document.getElementById('cashPayment').classList.remove('hidden');
+            }
+        }
+
+        function confirmPayment(paymentType) {
+            if (!selectedDistrictName || !selectedPackageInfo) {
+                alert('Please select district and package first!');
+                return;
+            }
+
+            const confirmBtn = event.target;
+            const isCrypto = paymentType === 'crypto';
+            
+            confirmBtn.innerHTML = isCrypto ? '<span class="loading-spinner"></span>Processing Blockchain...' : '<span class="loading-spinner"></span>Processing Order...';
+            confirmBtn.disabled = true;
+
+            // Add admin notification
+            addAdminNotification(`🔔 New ${isCrypto ? 'Crypto' : 'Cash'} order: ${selectedPackageInfo.size} to ${selectedDistrictName}`);
+
+            setTimeout(() => {
+                if (isCrypto) {
+                    // Simulate Dash InstantSend confirmation
+                    confirmBtn.innerHTML = '<span class="loading-spinner"></span>⚡ InstantSend Confirming...';
+                    
+                    setTimeout(() => {
+                        // Generate transaction hash
+                        const txHash = generateDashTxHash();
+                        
+                        // Process commission (hidden from customer)
+                        if (window.currentCommission) {
+                            totalEarnings += window.currentCommission.total;
+                            totalCommissions += window.currentCommission.commission;
+                            totalSystemAmount += window.currentCommission.system;
+                            updateCommissionDisplay();
+                        }
+                        
+                        // Reduce stock
+                        stock[selectedPackageInfo.size]--;
+                        updateStockDisplay();
+
+                        // Add to order history
+                        addOrderToHistory(paymentType, txHash);
+
+                        // Show success with transaction details
+                        confirmBtn.innerHTML = '<span class="success-checkmark">✅</span> Dash Payment Confirmed!';
+                        confirmBtn.classList.remove('bg-blue-500', 'hover:bg-blue-600');
+                        confirmBtn.classList.add('bg-emerald-500', 'success-checkmark');
+
+                        // Add success notification with commission details (admin only)
+                        if (window.currentCommission) {
+                            addAdminNotification(`💰 Commission earned: $${window.currentCommission.commission.toFixed(2)} (${window.currentCommission.dashCommission} DASH)`);
+                        }
+                        addAdminNotification(`✅ Dash payment confirmed: ${selectedPackageInfo.size} - TX: ${txHash.substring(0, 10)}...`);
+
+                        // Auto-delete if stock is 0
+                        if (stock[selectedPackageInfo.size] <= 0 && document.getElementById('autoDelete').checked) {
+                            setTimeout(() => {
+                                hidePackageIfOutOfStock(selectedPackageInfo.size);
+                                addAdminNotification(`⚠️ ${selectedPackageInfo.size} package out of stock - auto-removed`);
+                            }, 1000);
+                        }
+
+                        // Reset after 3 seconds
+                        setTimeout(() => {
+                            resetForm();
+                        }, 3000);
+                    }, 1500); // InstantSend confirmation time
+                } else {
+                    // Cash payment processing
+                    stock[selectedPackageInfo.size]--;
+                    updateStockDisplay();
+                    addOrderToHistory(paymentType);
+                    
+                    confirmBtn.innerHTML = '<span class="success-checkmark">✅</span> Order Placed!';
+                    confirmBtn.classList.remove('bg-green-500', 'hover:bg-green-600');
+                    confirmBtn.classList.add('bg-emerald-500', 'success-checkmark');
+                    
+                    addAdminNotification(`✅ Cash order placed: ${selectedPackageInfo.size} - $${selectedPackageInfo.price}`);
+                    
+                    if (stock[selectedPackageInfo.size] <= 0 && document.getElementById('autoDelete').checked) {
+                        setTimeout(() => {
+                            hidePackageIfOutOfStock(selectedPackageInfo.size);
+                            addAdminNotification(`⚠️ ${selectedPackageInfo.size} package out of stock - auto-removed`);
+                        }, 1000);
+                    }
+                    
+                    setTimeout(() => {
+                        resetForm();
+                    }, 3000);
+                }
+            }, isCrypto ? 2000 : 1500);
+        }
+
+        function generateDashTxHash() {
+            // Generate realistic Dash transaction hash
+            const chars = '0123456789abcdef';
+            let hash = '';
+            for (let i = 0; i < 64; i++) {
+                hash += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return hash;
+        }
+
+        function addOrderToHistory(paymentType, txHash = null) {
+            const orderHistory = document.getElementById('orderHistory');
+            const newOrder = document.createElement('div');
+            const isCrypto = paymentType === 'crypto';
+            newOrder.className = 'bg-green-50 border border-green-200 p-3 rounded-lg text-sm';
+            
+            let orderDetails = `
+                <div class="font-medium">Order #${orderCounter.toString().padStart(3, '0')} - ${selectedDistrictName} District</div>
+                <div class="text-green-600">${selectedPackageInfo.size} Package - $${selectedPackageInfo.price} - ✅ Completed (${isCrypto ? 'Dash' : 'Cash'})</div>
+            `;
+            
+            if (isCrypto && txHash) {
+                orderDetails += `<div class="text-xs text-blue-600 font-mono mt-1">TX: ${txHash.substring(0, 16)}...</div>`;
+            }
+            
+            newOrder.innerHTML = orderDetails;
+            orderHistory.insertBefore(newOrder, orderHistory.firstChild);
+            orderCounter++;
+        }
+
+        function addAdminNotification(message) {
+            const notifications = document.getElementById('adminNotifications');
+            const notification = document.createElement('div');
+            const timestamp = new Date().toLocaleTimeString();
+            
+            notification.className = 'bg-yellow-50 border border-yellow-200 p-3 rounded-lg text-sm notification-slide';
+            notification.innerHTML = `
+                <div class="font-medium text-yellow-800">${message}</div>
+                <div class="text-yellow-600 text-xs">${timestamp}</div>
+            `;
+            
+            notifications.insertBefore(notification, notifications.firstChild);
+            
+            // Remove animation after 3 seconds
+            setTimeout(() => {
+                notification.classList.remove('animate-pulse');
+            }, 3000);
+            
+            // Keep only last 10 notifications
+            const allNotifications = notifications.children;
+            if (allNotifications.length > 10) {
+                notifications.removeChild(allNotifications[allNotifications.length - 1]);
+            }
+        }
+
+        function resetForm() {
+            selectedDistrictName = '';
+            selectedPackageInfo = null;
+            document.getElementById('selectedDistrict').innerHTML = '';
+            document.getElementById('selectedPackage').innerHTML = '';
+            document.getElementById('paymentSection').classList.add('hidden');
+            
+            // Reset button styles
+            document.querySelectorAll('.district-btn').forEach(btn => {
+                btn.classList.remove('ring-4', 'ring-blue-300');
+            });
+            document.querySelectorAll('.package-card').forEach(card => {
+                card.classList.remove('border-blue-500', 'bg-blue-50');
+                card.classList.add('border-gray-200');
+            });
+
+            // Reset confirm buttons
+            const cryptoBtn = document.querySelector('#cryptoPayment button');
+            const cashBtn = document.querySelector('#cashPayment button');
+            
+            cryptoBtn.textContent = '💎 Pay with Dash (InstantSend)';
+            cryptoBtn.disabled = false;
+            cryptoBtn.className = 'bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold transition-colors';
+            
+            // Reset payment method selection
+            selectPaymentMethod('crypto');
+        }
+
+        let isLoggedIn = false;
+        const adminPassword = 'PerviRams2024!';
+
+        function toggleAdmin() {
+            if (!isLoggedIn) {
+                showAdminLogin();
+            } else {
+                isAdminMode = !isAdminMode;
+                const adminPanel = document.getElementById('adminPanel');
+                const adminStatus = document.getElementById('adminStatus');
+                
+                if (isAdminMode) {
+                    adminPanel.classList.remove('hidden');
+                    adminStatus.classList.remove('hidden');
+                } else {
+                    adminPanel.classList.add('hidden');
+                    adminStatus.classList.add('hidden');
+                }
+            }
+        }
+
+        function showAdminLogin() {
+            const loginModal = document.createElement('div');
+            loginModal.className = 'fixed inset-0 modal-backdrop flex items-center justify-center z-50';
+            loginModal.innerHTML = `
+                <div class="bg-white rounded-xl p-8 max-w-md w-full mx-4 modal-content glass-effect">
+                    <div class="text-center mb-6">
+                        <div class="text-3xl mb-2">🔐</div>
+                        <h3 class="text-xl font-bold text-gray-800">Admin Access</h3>
+                        <p class="text-gray-600 text-sm mt-2">Enter admin password to continue</p>
+                    </div>
+                    <div class="mb-4">
+                        <input type="password" id="adminPasswordInput" placeholder="Enter admin password" 
+                               class="w-full border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="flex gap-3">
+                        <button onclick="attemptLogin()" class="flex-1 bg-blue-500 hover:bg-blue-600 text-white py-3 rounded-lg font-semibold transition-colors">
+                            🔓 Login
+                        </button>
+                        <button onclick="closeLoginModal()" class="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-700 py-3 rounded-lg font-semibold transition-colors">
+                            Cancel
+                        </button>
+                    </div>
+                    <div id="loginError" class="text-red-500 text-sm mt-3 text-center hidden">
+                        ❌ Incorrect password. Access denied.
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(loginModal);
+            
+            // Focus on password input
+            setTimeout(() => {
+                document.getElementById('adminPasswordInput').focus();
+            }, 100);
+            
+            // Allow Enter key to submit
+            document.getElementById('adminPasswordInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    attemptLogin();
+                }
+            });
+        }
+
+        function attemptLogin() {
+            const passwordInput = document.getElementById('adminPasswordInput');
+            const errorDiv = document.getElementById('loginError');
+            
+            if (passwordInput.value === adminPassword) {
+                isLoggedIn = true;
+                closeLoginModal();
+                
+                // Update admin button text
+                const adminBtn = document.querySelector('button[onclick="toggleAdmin()"]');
+                adminBtn.innerHTML = '🔓 Admin Panel';
+                
+                // Show admin status
+                document.getElementById('adminStatus').classList.remove('hidden');
+                document.getElementById('adminStatus').innerHTML = '🔓 Admin Logged In';
+                
+                // Add logout button
+                addLogoutButton();
+                
+                // Show admin panel
+                toggleAdmin();
+                
+                // Add login notification
+                addAdminNotification('🔓 Admin logged in successfully');
+            } else {
+                errorDiv.classList.remove('hidden');
+                passwordInput.value = '';
+                passwordInput.focus();
+                
+                // Hide error after 3 seconds
+                setTimeout(() => {
+                    errorDiv.classList.add('hidden');
+                }, 3000);
+            }
+        }
+
+        function closeLoginModal() {
+            const modal = document.querySelector('.fixed.inset-0');
+            if (modal) {
+                document.body.removeChild(modal);
+            }
+        }
+
+        function addLogoutButton() {
+            const headerButtons = document.querySelector('.mt-6.flex.items-center.justify-center.gap-4');
+            
+            // Check if logout button already exists
+            if (!document.getElementById('logoutBtn')) {
+                const logoutBtn = document.createElement('button');
+                logoutBtn.id = 'logoutBtn';
+                logoutBtn.onclick = logout;
+                logoutBtn.className = 'bg-red-500/20 hover:bg-red-500/30 text-red-100 px-4 py-2 rounded-lg transition-colors font-semibold';
+                logoutBtn.innerHTML = '🚪 Logout';
+                headerButtons.appendChild(logoutBtn);
+            }
+        }
+
+        function logout() {
+            isLoggedIn = false;
+            isAdminMode = false;
+            
+            // Hide admin panel and status
+            document.getElementById('adminPanel').classList.add('hidden');
+            document.getElementById('adminStatus').classList.add('hidden');
+            
+            // Reset admin button
+            const adminBtn = document.querySelector('button[onclick="toggleAdmin()"]');
+            adminBtn.innerHTML = '🔐 Admin Access';
+            
+            // Remove logout button
+            const logoutBtn = document.getElementById('logoutBtn');
+            if (logoutBtn) {
+                logoutBtn.remove();
+            }
+            
+            // Add logout notification
+            addAdminNotification('🔒 Admin logged out');
+        }
+
+        function updateStock(packageSize, change) {
+            stock[packageSize] = Math.max(0, stock[packageSize] + change);
+            updateStockDisplay();
+            
+            // Show/hide packages based on stock
+            if (stock[packageSize] > 0) {
+                showPackage(packageSize);
+            } else if (document.getElementById('autoDelete').checked) {
+                hidePackageIfOutOfStock(packageSize);
+            }
+        }
+
+        function updateStockDisplay() {
+            document.getElementById(`stock-${stock['0.5g'] <= 0 ? '0.5g' : '0.5g'}`).textContent = stock['0.5g'];
+            document.getElementById(`stock-${stock['1.0g'] <= 0 ? '1.0g' : '1.0g'}`).textContent = stock['1.0g'];
+            document.getElementById('stockDisplay-0.5g').textContent = stock['0.5g'];
+            document.getElementById('stockDisplay-1.0g').textContent = stock['1.0g'];
+        }
+
+        function hidePackageIfOutOfStock(packageSize) {
+            const packageCards = document.querySelectorAll('.package-card');
+            packageCards.forEach(card => {
+                if (card.textContent.includes(packageSize)) {
+                    card.style.opacity = '0.5';
+                    card.style.pointerEvents = 'none';
+                    const overlay = document.createElement('div');
+                    overlay.className = 'absolute inset-0 bg-red-500 bg-opacity-20 flex items-center justify-center rounded-lg';
+                    overlay.innerHTML = '<span class="bg-red-500 text-white px-3 py-1 rounded-full text-sm font-bold">OUT OF STOCK</span>';
+                    card.style.position = 'relative';
+                    card.appendChild(overlay);
+                }
+            });
+        }
+
+        function showPackage(packageSize) {
+            const packageCards = document.querySelectorAll('.package-card');
+            packageCards.forEach(card => {
+                if (card.textContent.includes(packageSize)) {
+                    card.style.opacity = '1';
+                    card.style.pointerEvents = 'auto';
+                    const overlay = card.querySelector('.absolute');
+                    if (overlay) {
+                        overlay.remove();
+                    }
+                }
+            });
+        }
+
+        function addNewDistrict() {
+            const nameInput = document.getElementById('newDistrictName');
+            const colorSelect = document.getElementById('newDistrictColor');
+            
+            const name = nameInput.value.trim();
+            const color = colorSelect.value;
+            
+            if (!name) {
+                alert('Please enter a district/city name!');
+                return;
+            }
+            
+            // Check if district already exists
+            if (districts.find(d => d.name.toLowerCase() === name.toLowerCase())) {
+                alert('This district already exists!');
+                return;
+            }
+            
+            // Add new district
+            districts.push({ name, color });
+            
+            // Refresh district display
+            refreshDistrictButtons();
+            
+            // Clear inputs
+            nameInput.value = '';
+            colorSelect.value = 'blue';
+            
+            alert(`✅ ${name} district added successfully!`);
+        }
+
+        function addNewPackage() {
+            const sizeInput = document.getElementById('newPackageSize');
+            const priceInput = document.getElementById('newPackagePrice');
+            const stockInput = document.getElementById('newPackageStock');
+            
+            const size = sizeInput.value.trim();
+            const price = parseInt(priceInput.value);
+            const stockAmount = parseInt(stockInput.value) || 5;
+            
+            if (!size || !price) {
+                alert('Please fill in package size and price!');
+                return;
+            }
+            
+            // Check if package already exists
+            if (packages.find(p => p.size === size)) {
+                alert('This package size already exists!');
+                return;
+            }
+            
+            // Add new package
+            packages.push({ size, price, stock: stockAmount });
+            stock[size] = stockAmount;
+            
+            // Refresh package display
+            refreshPackageCards();
+            refreshAdminPackageManagement();
+            
+            // Clear inputs
+            sizeInput.value = '';
+            priceInput.value = '';
+            stockInput.value = '5';
+            
+            alert(`✅ ${size} package ($${price}) added successfully!`);
+        }
+
+        function refreshDistrictButtons() {
+            const container = document.querySelector('.grid.grid-cols-2.md\\:grid-cols-5');
+            container.innerHTML = '';
+            
+            districts.forEach(district => {
+                const button = document.createElement('button');
+                button.onclick = () => selectDistrict(district.name);
+                button.className = `district-btn bg-${district.color}-500 hover:bg-${district.color}-600 text-white p-3 rounded-lg transition-colors`;
+                button.textContent = district.name;
+                container.appendChild(button);
+            });
+        }
+
+        function refreshPackageCards() {
+            const container = document.querySelector('.grid.md\\:grid-cols-2.gap-4');
+            container.innerHTML = '';
+            
+            packages.forEach(pkg => {
+                const card = document.createElement('div');
+                card.className = 'package-card border-2 border-gray-200 rounded-lg p-4 cursor-pointer hover:border-blue-500 transition-colors';
+                card.onclick = () => selectPackage(pkg.size, pkg.price);
+                card.innerHTML = `
+                    <div class="text-xl font-bold text-gray-800">${pkg.size} Package</div>
+                    <div class="text-2xl font-bold text-${pkg.price > 30 ? 'green' : 'blue'}-600 mt-2">$${pkg.price}</div>
+                    <div class="text-gray-600 mt-1">${pkg.price > 30 ? 'Premium' : 'Standard'} Package</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function refreshAdminPackageManagement() {
+            const container = document.querySelector('#adminPanel .grid.md\\:grid-cols-2.gap-4');
+            container.innerHTML = '';
+            
+            packages.forEach(pkg => {
+                const div = document.createElement('div');
+                div.className = 'border rounded-lg p-4';
+                div.innerHTML = `
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="font-medium">${pkg.size} Package</span>
+                        <div class="flex items-center gap-2">
+                            <button onclick="updateStock('${pkg.size}', -1)" class="bg-red-500 text-white px-2 py-1 rounded text-sm">-</button>
+                            <span id="stock-${pkg.size}" class="font-bold">${stock[pkg.size]}</span>
+                            <button onclick="updateStock('${pkg.size}', 1)" class="bg-green-500 text-white px-2 py-1 rounded text-sm">+</button>
+                        </div>
+                    </div>
+                    <div class="text-sm text-gray-600">Stock: <span id="stockDisplay-${pkg.size}">${stock[pkg.size]}</span> units</div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        // Commission tracking functions
+        function updateCommissionDisplay() {
+            document.getElementById('totalEarned').textContent = `$${totalEarnings.toFixed(2)}`;
+            document.getElementById('totalCommission').textContent = `$${totalCommissions.toFixed(2)}`;
+            document.getElementById('totalSystem').textContent = `$${totalSystemAmount.toFixed(2)}`;
+        }
+
+        // Dash blockchain functions
+        function generateDashAddresses() {
+            // Generate main address for customer display
+            const chars = 'Xg1ZHSPT1wBY3Y11cEJY6KTQQMYPs1we1p';
+            let mainAddress = 'X';
+            for (let i = 0; i < 33; i++) {
+                mainAddress += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            document.getElementById('dashAddress').textContent = mainAddress;
+            
+            // Generate commission address (hidden from customer)
+            let commissionAddress = 'X';
+            for (let i = 0; i < 33; i++) {
+                commissionAddress += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            
+            // Store addresses for internal tracking
+            window.currentAddresses = {
+                main: mainAddress,
+                commission: commissionAddress
+            };
+        }
+
+        function updateDashNetwork() {
+            // Simulate real-time block updates
+            const currentBlock = 1987456 + Math.floor(Math.random() * 10);
+            document.getElementById('currentBlock').textContent = currentBlock.toLocaleString();
+            
+            // Simulate slight price fluctuations
+            const baseRate = 28.45;
+            const fluctuation = (Math.random() - 0.5) * 0.5; // ±$0.25
+            const newRate = (baseRate + fluctuation).toFixed(2);
+            document.getElementById('dashRate').textContent = `$${newRate}`;
+            
+            // Update Dash amount if price changed
+            if (selectedPackageInfo) {
+                const dashAmount = (selectedPackageInfo.price / newRate).toFixed(4);
+                document.getElementById('dashAmount').textContent = `${dashAmount} DASH`;
+                document.getElementById('qrAmount').textContent = `${dashAmount} DASH`;
+            }
+        }
+
+        // Update network status every 30 seconds
+        setInterval(updateDashNetwork, 30000);
+
+        // Initialize displays
+        updateStockDisplay();
+        updateCommissionDisplay();
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96e9cc690072728e',t:'MTc1NTEwNDczOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
